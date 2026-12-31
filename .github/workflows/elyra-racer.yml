@@ -1,0 +1,21 @@
+name: Elyra Racer
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+concurrency:
+  group: elyra-racer
+  cancel-in-progress: false
+jobs:
+  race:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npx tsx arena.ts
+        env:
+          AGENT_KEY: ${{ secrets.RACER_KEY }}
